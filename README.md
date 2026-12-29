@@ -24,11 +24,11 @@ flowchart LR
 **CI pipeline** (`ci-cd/ci/jenkinsfile`)
 
 1. Clones the `main` branch.
-2. Checks that Docker is available and the `dockerfile` exists.
+2. Checks that Docker is available and the `Dockerfile` exists.
 3. Builds the image `linux-webapp:v1`.
 4. Triggers the CD job.
 
-**CD pipeline** (`ci-cd/cd/jenkinfile`)
+**CD pipeline** (`ci-cd/cd/jenkinsfile`)
 
 1. Checks that the image exists locally.
 2. Stops and removes the old container, if there is one.
@@ -50,8 +50,8 @@ The image is not pushed to a registry, so both jobs have to run on the same Dock
 .
 ├── ci-cd/
 │   ├── ci/jenkinsfile    # build pipeline
-│   └── cd/jenkinfile     # deploy pipeline
-├── dockerfile
+│   └── cd/jenkinsfile    # deploy pipeline
+├── Dockerfile
 └── index.html
 ```
 
@@ -103,7 +103,7 @@ Then open `http://localhost:8082`.
    sudo systemctl restart jenkins
    ```
 2. Create a pipeline job for CI using the script path `ci-cd/ci/jenkinsfile`.
-3. Create a second pipeline job named `web-app-cd` using the script path `ci-cd/cd/jenkinfile`.
+3. Create a second pipeline job named `web-app-cd` using the script path `ci-cd/cd/jenkinsfile`.
 4. In GitHub, add a webhook pointing to `http://<your-jenkins-url>/github-webhook/`.
 5. Run the CI job once by hand. After that, pushes should trigger it.
 
