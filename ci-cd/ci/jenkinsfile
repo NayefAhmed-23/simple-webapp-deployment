@@ -32,7 +32,7 @@ pipeline {
                         ls -la
                         docker --version
                         docker info
-                        test -f dockerfile
+                        test -f Dockerfile
                     '''
                 }
             }
