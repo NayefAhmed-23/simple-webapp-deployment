@@ -76,9 +76,10 @@ sudo systemctl enable --now docker
 sudo usermod -aG docker $USER
 ```
 
-Log out and log back in so the group change applies, then check it works:
+Refresh your group membership so you can run Docker without `sudo` (or log out and log back in), then check it works:
 
 ```bash
+newgrp docker
 docker run hello-world
 ```
 
@@ -97,13 +98,15 @@ Then open `http://localhost:8082`.
 
 ## Set up the pipelines
 
-1. Install Jenkins and Docker on the same machine, and give the `jenkins` user permission to run Docker:
+Install Jenkins first by following the [official Jenkins installation guide](https://www.jenkins.io/doc/book/installing/linux/).
+
+1. Make sure Jenkins and Docker are on the same machine, and give the `jenkins` user permission to run Docker:
    ```bash
    sudo usermod -aG docker jenkins
    sudo systemctl restart jenkins
    ```
-2. Create a pipeline job for CI using the script path `ci-cd/ci/jenkinsfile`.
-3. Create a second pipeline job named `web-app-cd` using the script path `ci-cd/cd/jenkinsfile`.
+2. Create a pipeline job named `web-app-ci` for CI using the script path `ci-cd/ci/jenkinsfile`.
+3. Create a second pipeline job named `web-app-cd` using the script path `ci-cd/cd/jenkinsfile`. Keep this name exactly, because the CI pipeline triggers it by name.
 4. In GitHub, add a webhook pointing to `http://<your-jenkins-url>/github-webhook/`.
 5. Run the CI job once by hand. After that, pushes should trigger it.
 
